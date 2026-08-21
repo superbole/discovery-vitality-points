@@ -650,7 +650,8 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         } else if (mAvgHR != null && mAvgHR > 0) {
             hrNowText = mAvgHR.toString();
         }
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        // Mid-cell fill can be dark (user palette); pick ink by luminance.
+        dc.setColor(contrastingInkOn(midColorCurrent), Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             plotLeft + ((splitX - plotLeft) / 2),
             centerTop + (centerHeight / 2),
@@ -659,7 +660,8 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        // Border labels: one time split and two HR thresholds.
+        // Border labels sit on the device background, not the cell fill.
+        dc.setColor(foregroundColor, Graphics.COLOR_TRANSPARENT);
         var splitLabel = nextMinute.toString();
         if (col >= (minuteBounds.size() - 2)) {
             splitLabel = currentMinute.toString() + "+";
@@ -1707,6 +1709,21 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         if (points >= 200) { return 0xBDBDBD as Graphics.ColorValue; } // Vitality silver
         // 100: caller uses foregroundColor as fill (device-adaptive)
         return Graphics.COLOR_TRANSPARENT;
+    }
+
+    //! White or black ink for readable text on an arbitrary fill colour.
+    private function contrastingInkOn(bg as Graphics.ColorValue) as Graphics.ColorValue {
+        var rgb = bg as Number;
+        rgb = rgb & 0xFFFFFF;
+        var r = (rgb >> 16) & 0xFF;
+        var g = (rgb >> 8) & 0xFF;
+        var b = rgb & 0xFF;
+        // Rec. 601 luma; threshold biased slightly high so mid greys get white ink.
+        var luma = (r * 299 + g * 587 + b * 114) / 1000;
+        if (luma < 140) {
+            return Graphics.COLOR_WHITE as Graphics.ColorValue;
+        }
+        return Graphics.COLOR_BLACK as Graphics.ColorValue;
     }
 
     //! Text/ink colour to use on top of a getPointsColor() background.

@@ -31,7 +31,24 @@
       "Bash(python3 -)",
       "Skill(update-config)",
       "Skill(update-config:*)",
-      "Bash(ls \"C:\\\\Users\\\\SheldonBole\\\\AppData\\\\Local\\\\Temp\\\\ciq_sim_screenshot.png\" 2>/dev/null && echo \"exists in temp\" || echo \"not in temp\" *)"
+      "Bash(ls \"C:\\\\Users\\\\SheldonBole\\\\AppData\\\\Local\\\\Temp\\\\ciq_sim_screenshot.png\" 2>/dev/null && echo \"exists in temp\" || echo \"not in temp\" *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(python3 -c ' *)",
+      "Bash(dir *.png /b)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\SheldonBole\\\\Projects\\\\Discovery Vitality Points\\\\.claude\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(git push *)",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__javascript_tool",
+      "Bash(chart-round-300)",
+      "Bash(standard-5fb-crop)",
+      "Bash(compact-5fb)",
+      "Bash(tile-5fb\")",
+      "Bash(python -m http.server 8765)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8765/user-manual.html)",
+      "Bash(gh repo *)",
+      "mcp__Claude_in_Chrome__browser_batch"
     ]
   }
 }
