@@ -1,8 +1,32 @@
 {
     "permissions": {
       "allow": [
-        "Write(C:\\Users\\SheldonBole\\Projects\\Discovery Vitality Points\\**)",
-        "Edit(C:\\Users\\SheldonBole\\Projects\\Discovery Vitality Points\\**)"
+        "Write(C:\\Users\\SheldonBole\\code\\discovery-vitality-points\\**)",
+        "Edit(C:\\Users\\SheldonBole\\code\\discovery-vitality-points\\**)"
+      ]
+    },
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_protected_files.py\""
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/compile_check.py\""
+            }
+          ]
+        }
       ]
     }
   }
