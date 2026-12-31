@@ -236,6 +236,18 @@ Width-based truncation (very narrow TILE slots):
 | w ≥ 100 | `12m \| 8bpm` |
 | w < 100 | `12/8` (minutes + HR delta; units implied) |
 
+### Time lookahead (optional, `ShowLookahead`, default on)
+
+```
+12m | ↑8bpm | then -5bpm
+```
+
+After the time to the next tier, the required avg HR drops; `then -5bpm` is that required
+HR relative to the current avg (you'd be 5 bpm over). Shown only when it is easier than now
+(delta < 0), time guidance is present, and **it fits**: CHART-RECT/ROUND and STANDARD
+measure the text and fall back to the single-step text if too wide. COMPACT/TILE never show
+it. The value is computed in `Calculator.getGuidance` (`hrThen`), not in the draw path.
+
 ### What is NOT shown (deliberately)
 
 | Omitted | Reason |
@@ -251,15 +263,9 @@ Width-based truncation (very narrow TILE slots):
 These ideas are recorded so they are not lost, but are deferred until after real-world
 testing with the current design.
 
-### Multi-step time lookahead
-Show the HR delta for the *next* time band as well as the current one.
-Example: `12m  8bpm | then -5bpm` — meaning "12 more minutes needing +8bpm, but once
-you reach the next time threshold the required HR drops (you'll be 5bpm over)".
-Gives the rider a view of how the required effort changes over time, and is encouraging
-when the next step becomes easier.
+### (none currently parked)
 
-Concern: may be too much cognitive load on bumpy terrain. Evaluate after testing the
-simplified single-step guidance first.
+Multi-step time lookahead has been implemented — see "Time lookahead" under Guidance format.
 
 ---
 
@@ -281,6 +287,7 @@ simplified single-step guidance first.
 | Zone label (header row) | Show / Hide | STANDARD only |
 | Guidance mode | Next tier / Target points | All designs |
 | Show HR in guidance | On / Off | All designs |
+| Show time lookahead | On / Off | CHART + STANDARD, when it fits |
 | Endurance mode | On / Off | Changes matrix columns and point tiers |
 
 ---

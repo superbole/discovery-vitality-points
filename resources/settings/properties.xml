@@ -32,6 +32,8 @@
     <property id="ShowHrGuidance" type="boolean">true</property>
     <property id="HintShowTierHeadroom" type="string">Adds downward headroom (bpm average can drop before current points tier slips). Tall layouts show a second micro line. Pipe uses ↑ for HR to next tier and ↓ for headroom.</property>
     <property id="ShowTierHeadroom" type="boolean">false</property>
+    <property id="HintShowLookahead" type="string">Adds the HR change once the next time threshold is reached, e.g. 12m | ↑8bpm | then -5bpm. Only on wide chart/standard layouts where it fits.</property>
+    <property id="ShowLookahead" type="boolean">true</property>
     <property id="HintSoundAlerts" type="string">Beeps when points change</property>
     <property id="SoundAlerts" type="boolean">true</property>
     <property id="HintDataFieldAlerts" type="string">Full-screen tier change notice</property>
