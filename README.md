@@ -17,7 +17,7 @@ The layout adapts to the slot size the activity profile gives the field:
 
 | Layout | Used for | Content |
 |--------|----------|---------|
-| Chart (rect / round) | Large slots (≥ 220×150) | Points-vs-time matrix with trend and crosshairs, HR header, guidance |
+| Chart (rect / round) | Large slots (rect ≥ 220×150, round ≥ 200×150) | Points-vs-time matrix with trend and crosshairs, HR header, guidance |
 | Standard | Medium slots (≥ 200×100) | HR / guidance / average header row with a zoomed matrix |
 | Compact / tile | Small slots | Two configurable values plus a guidance line |
 
