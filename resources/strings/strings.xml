@@ -56,6 +56,9 @@
     <string id="SettingGcHintTitleShowHrAxis">HR axis</string>
     <string id="SettingGcHintTitleValidation">Validation</string>
     <string id="SettingGcHintTitleShowHr">HR in guidance</string>
+    <string id="SettingShowLookahead">Show time lookahead</string>
+    <string id="SettingShowLookaheadHelp">Adds "then -5bpm": the HR change once the next time threshold is reached. Wide layouts only.</string>
+    <string id="SettingGcHintTitleLookahead">Time lookahead</string>
     <string id="SettingGcHintTitleHeadroom">Tier headroom</string>
     <string id="SettingGcHintTitleSound">Tones</string>
     <string id="SettingGcHintTitleDataField">Full-screen</string>

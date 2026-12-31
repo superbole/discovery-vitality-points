@@ -27,6 +27,7 @@ class VitalityDfRootMenu extends WatchUi.Menu2 {
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.SettingTargetPoints), targetPointsSublabel(), "open_target", {}));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingShowZone), WatchUi.loadResource(Rez.Strings.SettingShowZoneHelp) as String, "ShowZone", boolProp("ShowZone"), {}));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingShowHrGuidance), WatchUi.loadResource(Rez.Strings.SettingShowHrGuidanceHelp) as String, "ShowHrGuidance", boolProp("ShowHrGuidance"), {}));
+        addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingShowLookahead), WatchUi.loadResource(Rez.Strings.SettingShowLookaheadHelp) as String, "ShowLookahead", boolProp("ShowLookahead"), {}));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingShowTierHeadroom), WatchUi.loadResource(Rez.Strings.SettingShowTierHeadroomHelp) as String, "ShowTierHeadroom", boolProp("ShowTierHeadroom"), {}));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingSoundAlerts), WatchUi.loadResource(Rez.Strings.SettingSoundAlertsHelp) as String, "SoundAlerts", boolProp("SoundAlerts"), {}));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SettingDataFieldAlerts), WatchUi.loadResource(Rez.Strings.SettingDataFieldAlertsHelp) as String, "DataFieldAlerts", boolProp("DataFieldAlerts"), {}));

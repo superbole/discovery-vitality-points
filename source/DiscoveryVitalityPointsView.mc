@@ -62,6 +62,7 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
     private var mShowZone as Boolean = true;
     private var mShowHrGuidance as Boolean = true;
     private var mShowTierHeadroom as Boolean = false;
+    private var mShowLookahead as Boolean = true;
     // 0=Off 1=Values(bpm) 2=Names(V/M/L/E) 3=Both
     private var mHrAxisLabels as Number = 2;
     // 0=Off 1=Black 2=White 3=Red 4=Blue 5=Yellow 6=Green
@@ -199,6 +200,8 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         mShowHrGuidance = (showHrG != null) ? (showHrG as Boolean) : true;
         var showHead = Properties.getValue("ShowTierHeadroom");
         mShowTierHeadroom = (showHead != null) ? (showHead as Boolean) : false;
+        var showLook = Properties.getValue("ShowLookahead");
+        mShowLookahead = (showLook != null) ? (showLook as Boolean) : true;
         var hrAxisLabels = Properties.getValue("HrAxisLabels");
         mHrAxisLabels = (hrAxisLabels != null) ? hrAxisLabels : 2;
         var crosshairColor = Properties.getValue("CrosshairColor");
@@ -501,9 +504,9 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         var detailFont = Graphics.FONT_TINY;
         var hdrNumFont = mIsRound ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_NUMBER_HOT;
         var hdrH = dc.getFontHeight(hdrNumFont);
-        var guidanceText = buildGuidancePipeText();
         var headroomLine = buildHeadroomSecondLineText(height, false);
         var guideFont = pickLargeRectChartGuidanceFont(detailFont);
+        var guidanceText = buildGuidanceWithLookahead(dc, guideFont, width - 2 * edgePad);
         var microFont = Graphics.FONT_XTINY;
         var guideH = measureGuidanceBandHeight(dc, guidanceText, guideFont, headroomLine, microFont);
 
@@ -1509,6 +1512,39 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         return out;
     }
 
+    //! Multi-step lookahead: `then -5bpm` — HR delta once the time threshold is reached.
+    //! Returns "" when disabled, no HR guidance, or the next step is not easier than holding avg HR.
+    private function buildLookaheadSuffix() as String {
+        if (!mShowLookahead || !mShowHrGuidance || mGuidance == null || mAvgHR == null || mAvgHR <= 0) {
+            return "";
+        }
+        var nextPoints = mGuidance["nextPoints"];
+        var mins = mGuidance["minsNeeded"];
+        var hrThen = mGuidance["hrThen"];
+        if (nextPoints == null || nextPoints <= mPoints || mins == null || mins <= 0 || hrThen == null || hrThen <= 0) {
+            return "";
+        }
+        var delta = (hrThen as Number) - (mAvgHR as Number);
+        if (delta >= 0) {
+            return "";
+        }
+        return " | then " + delta.toString() + "bpm";
+    }
+
+    //! Pipe guidance plus lookahead when it fits `maxWidth`; otherwise the single-step text.
+    private function buildGuidanceWithLookahead(dc as Graphics.Dc, font as Graphics.FontDefinition, maxWidth as Number) as String {
+        var base = buildGuidancePipeText();
+        var suffix = buildLookaheadSuffix();
+        if (suffix.length() == 0 || base.length() == 0) {
+            return base;
+        }
+        var full = base + suffix;
+        if (dc.getTextWidthInPixels(full, font) <= maxWidth) {
+            return full;
+        }
+        return base;
+    }
+
     //! Left edge for left-justified HR digits: matches COMPACT/TILE main metric (`edgePad 6 + 2`).
     private function getLeftMetricTextX() as Number {
         return 8;
@@ -1983,10 +2019,11 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
         var detailFont = Graphics.FONT_TINY;
         var hdrNumFont = Graphics.FONT_NUMBER_MEDIUM;
         var hdrH = dc.getFontHeight(hdrNumFont);
-        var guidanceText = buildGuidancePipeText();
         var headroomLine = buildHeadroomSecondLineText(height, false);
         var guideFont = pickChartGuidanceFontVsAxis(detailFont);
         var microFont = Graphics.FONT_XTINY;
+        // Round safe-x at the guidance row is ~73–167 of 240 (~40% inset); lookahead only if it fits.
+        var guidanceText = buildGuidanceWithLookahead(dc, Graphics.FONT_MEDIUM, (width * 55) / 100);
         var guideH = measureGuidanceBandHeight(dc, guidanceText, guideFont, headroomLine, microFont);
         guideFont = Graphics.FONT_MEDIUM; // bump one notch for rendering only — chartTop unaffected
 
@@ -2226,7 +2263,9 @@ class DiscoveryVitalityPointsView extends WatchUi.DataField {
 
         var hdrNumFont = Graphics.FONT_NUMBER_MEDIUM;
         var guideFont = pickChartGuidanceFontVsAxis(captionFont);
-        var guidanceText = buildGuidancePipeText();
+        // Centre gap between HR (left) and avg (right); lookahead only if it fits there.
+        var sideW = edgePad + dc.getTextWidthInPixels("000", hdrNumFont) + 6;
+        var guidanceText = buildGuidanceWithLookahead(dc, guideFont, width - 2 * sideW);
         var headroomLine = buildHeadroomSecondLineText(height, true);
         var microFont = Graphics.FONT_XTINY;
         var hdrH = dc.getFontHeight(hdrNumFont);

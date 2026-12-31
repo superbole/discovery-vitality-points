@@ -188,7 +188,7 @@ module Vitality {
             }
 
             if (nextTier <= currentPoints) {
-                return { "nextPoints" => currentPoints, "minsNeeded" => 0, "hrNeeded" => 0 };
+                return { "nextPoints" => currentPoints, "minsNeeded" => 0, "hrNeeded" => 0, "hrThen" => -1 };
             }
 
             // Simple iterative search for the next tier requirement
@@ -223,10 +223,26 @@ module Vitality {
                 }
             }
 
+            // Lookahead: minimum avg HR that still yields nextTier once the time threshold
+            // (minutes + minsNeeded) is reached. Computed here (compute path), never in draw.
+            var hrThen = -1;
+            if (minsNeeded > 0) {
+                var thenMinutes = minutes + minsNeeded;
+                var lightLowT = Math.ceil(0.60 * maxHR).toNumber();
+                for (var hr = maxHR; hr >= lightLowT; hr--) {
+                    if (calculatePoints(age, hr, thenMinutes, null, isEndurance, averageSpeed, sport) >= nextTier) {
+                        hrThen = hr;
+                    } else if (hrThen != -1) {
+                        break;
+                    }
+                }
+            }
+
             return {
                 "nextPoints" => nextTier,
                 "minsNeeded" => minsNeeded,
-                "hrNeeded" => hrNeeded
+                "hrNeeded" => hrNeeded,
+                "hrThen" => hrThen
             };
         }
     }

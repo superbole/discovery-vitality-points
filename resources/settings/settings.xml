@@ -394,6 +394,12 @@
     <setting propertyKey="@Properties.HintShowTierHeadroom" title="@Strings.SettingGcHintTitleHeadroom">
         <settingConfig type="alphaNumeric" readonly="true" maxLength="256" />
     </setting>
+    <setting propertyKey="@Properties.ShowLookahead" title="@Strings.SettingShowLookahead">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.HintShowLookahead" title="@Strings.SettingGcHintTitleLookahead">
+        <settingConfig type="alphaNumeric" readonly="true" maxLength="256" />
+    </setting>
     <setting propertyKey="@Properties.SoundAlerts" title="@Strings.SettingSoundAlerts">
         <settingConfig type="boolean" />
     </setting>
